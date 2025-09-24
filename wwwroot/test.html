@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>CSS Test</title>
+    <style>
+        body { 
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important; 
+            margin: 0;
+            padding: 20px;
+            font-family: Arial, sans-serif;
+        }
+        
+        .test-style { 
+            color: red !important; 
+            font-size: 20px !important; 
+            background: yellow;
+            padding: 10px;
+            margin: 10px 0;
+        }
+        
+        .lottery-grid {
+            display: grid;
+            grid-template-columns: repeat(7, 1fr);
+            gap: 12px;
+            margin: 20px 0;
+            padding: 30px;
+            background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+            border-radius: 20px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+            border: 3px solid #ffd700;
+            position: relative;
+        }
+        
+        .lottery-number {
+            width: 60px;
+            height: 60px;
+            border-radius: 50%;
+            background: linear-gradient(145deg, #ffffff, #f8f9fa);
+            border: 4px solid #ffd700;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 18px;
+            color: #1e3c72;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+            user-select: none;
+            position: relative;
+            margin: 0 auto;
+        }
+        
+        .lottery-number.selected {
+            background: linear-gradient(145deg, #ff6b6b, #ee5a52);
+            color: white;
+            border-color: #ff4757;
+            transform: scale(1.15);
+            box-shadow: 0 8px 20px rgba(255, 107, 107, 0.5);
+        }
+    </style>
+</head>
+<body>
+    <div class="test-style">🎲 TEST: If you see this in red, CSS is working!</div>
+    
+    <h1>LOTTERY 6/49</h1>
+    
+    <div class="lottery-grid">
+        <div class="lottery-number selected">3</div>
+        <div class="lottery-number selected">7</div>
+        <div class="lottery-number selected">8</div>
+        <div class="lottery-number">1</div>
+        <div class="lottery-number">2</div>
+        <div class="lottery-number">4</div>
+        <div class="lottery-number">5</div>
+        <div class="lottery-number">6</div>
+        <div class="lottery-number">9</div>
+        <div class="lottery-number">10</div>
+        <div class="lottery-number">11</div>
+        <div class="lottery-number">12</div>
+        <div class="lottery-number selected">13</div>
+        <div class="lottery-number">14</div>
+        <div class="lottery-number selected">15</div>
+        <div class="lottery-number">16</div>
+        <div class="lottery-number">17</div>
+        <div class="lottery-number">18</div>
+        <div class="lottery-number">19</div>
+        <div class="lottery-number">20</div>
+        <div class="lottery-number selected">21</div>
+        <div class="lottery-number selected">22</div>
+        <div class="lottery-number">23</div>
+        <div class="lottery-number">24</div>
+        <div class="lottery-number">25</div>
+        <div class="lottery-number">26</div>
+        <div class="lottery-number">27</div>
+        <div class="lottery-number selected">28</div>
+        <div class="lottery-number">29</div>
+        <div class="lottery-number selected">30</div>
+        <div class="lottery-number selected">31</div>
+        <div class="lottery-number">32</div>
+        <div class="lottery-number">33</div>
+        <div class="lottery-number selected">34</div>
+        <div class="lottery-number selected">35</div>
+        <div class="lottery-number">36</div>
+        <div class="lottery-number selected">37</div>
+        <div class="lottery-number">38</div>
+        <div class="lottery-number">39</div>
+        <div class="lottery-number">40</div>
+        <div class="lottery-number selected">41</div>
+        <div class="lottery-number selected">42</div>
+        <div class="lottery-number">43</div>
+        <div class="lottery-number selected">44</div>
+        <div class="lottery-number selected">45</div>
+        <div class="lottery-number">46</div>
+        <div class="lottery-number selected">47</div>
+        <div class="lottery-number selected">48</div>
+        <div class="lottery-number selected">49</div>
+    </div>
+</body>
+</html>

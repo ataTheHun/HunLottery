@@ -1,0 +1,300 @@
+Sep 16 23:14:19 sendusfiles systemd[1]: Starting hunlottery.service - HunLottery ASP.NET Core App...
+[0;38;5;245m░░ [0m[0;32mSubject: A start job for unit hunlottery.service has begun execution[0m
+[0;38;5;245m░░[0m [0;32mDefined-By: systemd[0m
+[0;38;5;245m░░[0m [0;32mSupport: http://www.ubuntu.com/support[0m
+[0;38;5;245m░░[0m [0;32m[0m
+[0;38;5;245m░░[0m [0;32mA start job for unit hunlottery.service has begun execution.[0m
+[0;38;5;245m░░[0m [0;32m[0m
+[0;38;5;245m░░[0m [0;32mThe job identifier is 1431199.[0m
+Sep 16 23:14:19 sendusfiles hunlottery[3149026]: Welcome to .NET 8.0!
+Sep 16 23:14:19 sendusfiles hunlottery[3149026]: ---------------------
+Sep 16 23:14:19 sendusfiles hunlottery[3149026]: SDK Version: 8.0.414
+Sep 16 23:14:19 sendusfiles hunlottery[3149026]: Telemetry
+Sep 16 23:14:19 sendusfiles hunlottery[3149026]: ---------
+Sep 16 23:14:19 sendusfiles hunlottery[3149026]: The .NET tools collect usage data in order to help us improve your experience. It is collected by Microsoft and shared with the community. You can opt-out of telemetry by setting the DOTNET_CLI_TELEMETRY_OPTOUT environment variable to '1' or 'true' using your favorite shell.
+Sep 16 23:14:19 sendusfiles hunlottery[3149026]: 
+Sep 16 23:14:19 sendusfiles hunlottery[3149026]: Read more about .NET CLI Tools telemetry: https://aka.ms/dotnet-cli-telemetry
+Sep 16 23:14:19 sendusfiles hunlottery[3149026]: ----------------
+Sep 16 23:14:19 sendusfiles hunlottery[3149026]: Installed an ASP.NET Core HTTPS development certificate.
+Sep 16 23:14:19 sendusfiles hunlottery[3149026]: To trust the certificate, view the instructions: https://aka.ms/dotnet-https-linux
+Sep 16 23:14:19 sendusfiles hunlottery[3149026]: ----------------
+Sep 16 23:14:19 sendusfiles hunlottery[3149026]: Write your first app: https://aka.ms/dotnet-hello-world
+Sep 16 23:14:19 sendusfiles hunlottery[3149026]: Find out what's new: https://aka.ms/dotnet-whats-new
+Sep 16 23:14:19 sendusfiles hunlottery[3149026]: Explore documentation: https://aka.ms/dotnet-docs
+Sep 16 23:14:19 sendusfiles hunlottery[3149026]: Report issues and find source on GitHub: https://github.com/dotnet/core
+Sep 16 23:14:19 sendusfiles hunlottery[3149026]: Use 'dotnet --help' to see available commands or visit: https://aka.ms/dotnet-cli
+Sep 16 23:14:19 sendusfiles hunlottery[3149026]: --------------------------------------------------------------------------------------
+Sep 16 23:14:19 sendusfiles hunlottery[3149026]: An issue was encountered verifying workloads. For more information, run "dotnet workload update".
+Sep 16 23:14:20 sendusfiles hunlottery[3149026]: Could not execute because the specified command or file was not found.
+Sep 16 23:14:20 sendusfiles hunlottery[3149026]: Possible reasons for this include:
+Sep 16 23:14:20 sendusfiles hunlottery[3149026]:   * You misspelled a built-in dotnet command.
+Sep 16 23:14:20 sendusfiles hunlottery[3149026]:   * You intended to execute a .NET program, but dotnet-/lot/HunLottery.dll does not exist.
+Sep 16 23:14:20 sendusfiles hunlottery[3149026]:   * You intended to run a global tool, but a dotnet-prefixed executable with this name could not be found on the PATH.
+Sep 16 23:14:20 sendusfiles systemd[1]: [0;1;39m[0;1;31m[0;1;39mhunlottery.service: Main process exited, code=exited, status=1/FAILURE[0m
+[0;38;5;245m░░ [0m[0;32mSubject: Unit process exited[0m
+[0;38;5;245m░░[0m [0;32mDefined-By: systemd[0m
+[0;38;5;245m░░[0m [0;32mSupport: http://www.ubuntu.com/support[0m
+[0;38;5;245m░░[0m [0;32m[0m
+[0;38;5;245m░░[0m [0;32mAn ExecStart= process belonging to unit hunlottery.service has exited.[0m
+[0;38;5;245m░░[0m [0;32m[0m
+[0;38;5;245m░░[0m [0;32mThe process' exit code is 'exited' and its exit status is 1.[0m
+Sep 16 23:14:20 sendusfiles systemd[1]: [0;1;38;5;185m[0;1;39m[0;1;38;5;185mhunlottery.service: Failed with result 'exit-code'.[0m
+[0;38;5;245m░░ [0m[0;32mSubject: Unit failed[0m
+[0;38;5;245m░░[0m [0;32mDefined-By: systemd[0m
+[0;38;5;245m░░[0m [0;32mSupport: http://www.ubuntu.com/support[0m
+[0;38;5;245m░░[0m [0;32m[0m
+[0;38;5;245m░░[0m [0;32mThe unit hunlottery.service has entered the 'failed' state with result 'exit-code'.[0m
+Sep 16 23:14:20 sendusfiles systemd[1]: [0;1;31m[0;1;39m[0;1;31mFailed to start hunlottery.service - HunLottery ASP.NET Core App.[0m
+[0;38;5;245m░░ [0m[0;32mSubject: A start job for unit hunlottery.service has failed[0m
+[0;38;5;245m░░[0m [0;32mDefined-By: systemd[0m
+[0;38;5;245m░░[0m [0;32mSupport: http://www.ubuntu.com/support[0m
+[0;38;5;245m░░[0m [0;32m[0m
+[0;38;5;245m░░[0m [0;32mA start job for unit hunlottery.service has finished with a failure.[0m
+[0;38;5;245m░░[0m [0;32m[0m
+[0;38;5;245m░░[0m [0;32mThe job identifier is 1431199 and the job result is failed.[0m
+Sep 16 23:14:20 sendusfiles systemd[1]: hunlottery.service: Consumed 1.328s CPU time.
+[0;38;5;245m░░ [0m[0;32mSubject: Resources consumed by unit runtime[0m
+[0;38;5;245m░░[0m [0;32mDefined-By: systemd[0m
+[0;38;5;245m░░[0m [0;32mSupport: http://www.ubuntu.com/support[0m
+[0;38;5;245m░░[0m [0;32m[0m
+[0;38;5;245m░░[0m [0;32mThe unit hunlottery.service completed and consumed the indicated resources.[0m
+Sep 16 23:14:30 sendusfiles systemd[1]: hunlottery.service: Scheduled restart job, restart counter is at 1.
+[0;38;5;245m░░ [0m[0;32mSubject: Automatic restarting of a unit has been scheduled[0m
+[0;38;5;245m░░[0m [0;32mDefined-By: systemd[0m
+[0;38;5;245m░░[0m [0;32mSupport: http://www.ubuntu.com/support[0m
+[0;38;5;245m░░[0m [0;32m[0m
+[0;38;5;245m░░[0m [0;32mAutomatic restarting of the unit hunlottery.service has been scheduled, as the result for[0m
+[0;38;5;245m░░[0m [0;32mthe configured Restart= setting for the unit.[0m
+Sep 16 23:14:30 sendusfiles systemd[1]: Starting hunlottery.service - HunLottery ASP.NET Core App...
+[0;38;5;245m░░ [0m[0;32mSubject: A start job for unit hunlottery.service has begun execution[0m
+[0;38;5;245m░░[0m [0;32mDefined-By: systemd[0m
+[0;38;5;245m░░[0m [0;32mSupport: http://www.ubuntu.com/support[0m
+[0;38;5;245m░░[0m [0;32m[0m
+[0;38;5;245m░░[0m [0;32mA start job for unit hunlottery.service has begun execution.[0m
+[0;38;5;245m░░[0m [0;32m[0m
+[0;38;5;245m░░[0m [0;32mThe job identifier is 1431286.[0m
+Sep 16 23:14:31 sendusfiles hunlottery[3149057]: Could not execute because the specified command or file was not found.
+Sep 16 23:14:31 sendusfiles hunlottery[3149057]: Possible reasons for this include:
+Sep 16 23:14:31 sendusfiles hunlottery[3149057]:   * You misspelled a built-in dotnet command.
+Sep 16 23:14:31 sendusfiles hunlottery[3149057]:   * You intended to execute a .NET program, but dotnet-/lot/HunLottery.dll does not exist.
+Sep 16 23:14:31 sendusfiles hunlottery[3149057]:   * You intended to run a global tool, but a dotnet-prefixed executable with this name could not be found on the PATH.
+Sep 16 23:14:31 sendusfiles systemd[1]: [0;1;39m[0;1;31m[0;1;39mhunlottery.service: Main process exited, code=exited, status=1/FAILURE[0m
+[0;38;5;245m░░ [0m[0;32mSubject: Unit process exited[0m
+[0;38;5;245m░░[0m [0;32mDefined-By: systemd[0m
+[0;38;5;245m░░[0m [0;32mSupport: http://www.ubuntu.com/support[0m
+[0;38;5;245m░░[0m [0;32m[0m
+[0;38;5;245m░░[0m [0;32mAn ExecStart= process belonging to unit hunlottery.service has exited.[0m
+[0;38;5;245m░░[0m [0;32m[0m
+[0;38;5;245m░░[0m [0;32mThe process' exit code is 'exited' and its exit status is 1.[0m
+Sep 16 23:14:31 sendusfiles systemd[1]: [0;1;38;5;185m[0;1;39m[0;1;38;5;185mhunlottery.service: Failed with result 'exit-code'.[0m
+[0;38;5;245m░░ [0m[0;32mSubject: Unit failed[0m
+[0;38;5;245m░░[0m [0;32mDefined-By: systemd[0m
+[0;38;5;245m░░[0m [0;32mSupport: http://www.ubuntu.com/support[0m
+[0;38;5;245m░░[0m [0;32m[0m
+[0;38;5;245m░░[0m [0;32mThe unit hunlottery.service has entered the 'failed' state with result 'exit-code'.[0m
+Sep 16 23:14:31 sendusfiles systemd[1]: [0;1;31m[0;1;39m[0;1;31mFailed to start hunlottery.service - HunLottery ASP.NET Core App.[0m
+[0;38;5;245m░░ [0m[0;32mSubject: A start job for unit hunlottery.service has failed[0m
+[0;38;5;245m░░[0m [0;32mDefined-By: systemd[0m
+[0;38;5;245m░░[0m [0;32mSupport: http://www.ubuntu.com/support[0m
+[0;38;5;245m░░[0m [0;32m[0m
+[0;38;5;245m░░[0m [0;32mA start job for unit hunlottery.service has finished with a failure.[0m
+[0;38;5;245m░░[0m [0;32m[0m
+[0;38;5;245m░░[0m [0;32mThe job identifier is 1431286 and the job result is failed.[0m
+Sep 16 23:14:31 sendusfiles systemd[1]: hunlottery.service: Consumed 1.028s CPU time.
+[0;38;5;245m░░ [0m[0;32mSubject: Resources consumed by unit runtime[0m
+[0;38;5;245m░░[0m [0;32mDefined-By: systemd[0m
+[0;38;5;245m░░[0m [0;32mSupport: http://www.ubuntu.com/support[0m
+[0;38;5;245m░░[0m [0;32m[0m
+[0;38;5;245m░░[0m [0;32mThe unit hunlottery.service completed and consumed the indicated resources.[0m
+Sep 16 23:14:41 sendusfiles systemd[1]: hunlottery.service: Scheduled restart job, restart counter is at 2.
+[0;38;5;245m░░ [0m[0;32mSubject: Automatic restarting of a unit has been scheduled[0m
+[0;38;5;245m░░[0m [0;32mDefined-By: systemd[0m
+[0;38;5;245m░░[0m [0;32mSupport: http://www.ubuntu.com/support[0m
+[0;38;5;245m░░[0m [0;32m[0m
+[0;38;5;245m░░[0m [0;32mAutomatic restarting of the unit hunlottery.service has been scheduled, as the result for[0m
+[0;38;5;245m░░[0m [0;32mthe configured Restart= setting for the unit.[0m
+Sep 16 23:14:41 sendusfiles systemd[1]: Starting hunlottery.service - HunLottery ASP.NET Core App...
+[0;38;5;245m░░ [0m[0;32mSubject: A start job for unit hunlottery.service has begun execution[0m
+[0;38;5;245m░░[0m [0;32mDefined-By: systemd[0m
+[0;38;5;245m░░[0m [0;32mSupport: http://www.ubuntu.com/support[0m
+[0;38;5;245m░░[0m [0;32m[0m
+[0;38;5;245m░░[0m [0;32mA start job for unit hunlottery.service has begun execution.[0m
+[0;38;5;245m░░[0m [0;32m[0m
+[0;38;5;245m░░[0m [0;32mThe job identifier is 1431373.[0m
+Sep 16 23:14:41 sendusfiles hunlottery[3149080]: Could not execute because the specified command or file was not found.
+Sep 16 23:14:41 sendusfiles hunlottery[3149080]: Possible reasons for this include:
+Sep 16 23:14:41 sendusfiles hunlottery[3149080]:   * You misspelled a built-in dotnet command.
+Sep 16 23:14:41 sendusfiles hunlottery[3149080]:   * You intended to execute a .NET program, but dotnet-/lot/HunLottery.dll does not exist.
+Sep 16 23:14:41 sendusfiles hunlottery[3149080]:   * You intended to run a global tool, but a dotnet-prefixed executable with this name could not be found on the PATH.
+Sep 16 23:14:41 sendusfiles systemd[1]: [0;1;39m[0;1;31m[0;1;39mhunlottery.service: Main process exited, code=exited, status=1/FAILURE[0m
+[0;38;5;245m░░ [0m[0;32mSubject: Unit process exited[0m
+[0;38;5;245m░░[0m [0;32mDefined-By: systemd[0m
+[0;38;5;245m░░[0m [0;32mSupport: http://www.ubuntu.com/support[0m
+[0;38;5;245m░░[0m [0;32m[0m
+[0;38;5;245m░░[0m [0;32mAn ExecStart= process belonging to unit hunlottery.service has exited.[0m
+[0;38;5;245m░░[0m [0;32m[0m
+[0;38;5;245m░░[0m [0;32mThe process' exit code is 'exited' and its exit status is 1.[0m
+Sep 16 23:14:41 sendusfiles systemd[1]: [0;1;38;5;185m[0;1;39m[0;1;38;5;185mhunlottery.service: Failed with result 'exit-code'.[0m
+[0;38;5;245m░░ [0m[0;32mSubject: Unit failed[0m
+[0;38;5;245m░░[0m [0;32mDefined-By: systemd[0m
+[0;38;5;245m░░[0m [0;32mSupport: http://www.ubuntu.com/support[0m
+[0;38;5;245m░░[0m [0;32m[0m
+[0;38;5;245m░░[0m [0;32mThe unit hunlottery.service has entered the 'failed' state with result 'exit-code'.[0m
+Sep 16 23:14:41 sendusfiles systemd[1]: [0;1;31m[0;1;39m[0;1;31mFailed to start hunlottery.service - HunLottery ASP.NET Core App.[0m
+[0;38;5;245m░░ [0m[0;32mSubject: A start job for unit hunlottery.service has failed[0m
+[0;38;5;245m░░[0m [0;32mDefined-By: systemd[0m
+[0;38;5;245m░░[0m [0;32mSupport: http://www.ubuntu.com/support[0m
+[0;38;5;245m░░[0m [0;32m[0m
+[0;38;5;245m░░[0m [0;32mA start job for unit hunlottery.service has finished with a failure.[0m
+[0;38;5;245m░░[0m [0;32m[0m
+[0;38;5;245m░░[0m [0;32mThe job identifier is 1431373 and the job result is failed.[0m
+Sep 16 23:14:41 sendusfiles systemd[1]: hunlottery.service: Consumed 1.095s CPU time.
+[0;38;5;245m░░ [0m[0;32mSubject: Resources consumed by unit runtime[0m
+[0;38;5;245m░░[0m [0;32mDefined-By: systemd[0m
+[0;38;5;245m░░[0m [0;32mSupport: http://www.ubuntu.com/support[0m
+[0;38;5;245m░░[0m [0;32m[0m
+[0;38;5;245m░░[0m [0;32mThe unit hunlottery.service completed and consumed the indicated resources.[0m
+Sep 16 23:14:51 sendusfiles systemd[1]: hunlottery.service: Scheduled restart job, restart counter is at 3.
+[0;38;5;245m░░ [0m[0;32mSubject: Automatic restarting of a unit has been scheduled[0m
+[0;38;5;245m░░[0m [0;32mDefined-By: systemd[0m
+[0;38;5;245m░░[0m [0;32mSupport: http://www.ubuntu.com/support[0m
+[0;38;5;245m░░[0m [0;32m[0m
+[0;38;5;245m░░[0m [0;32mAutomatic restarting of the unit hunlottery.service has been scheduled, as the result for[0m
+[0;38;5;245m░░[0m [0;32mthe configured Restart= setting for the unit.[0m
+Sep 16 23:14:51 sendusfiles systemd[1]: Starting hunlottery.service - HunLottery ASP.NET Core App...
+[0;38;5;245m░░ [0m[0;32mSubject: A start job for unit hunlottery.service has begun execution[0m
+[0;38;5;245m░░[0m [0;32mDefined-By: systemd[0m
+[0;38;5;245m░░[0m [0;32mSupport: http://www.ubuntu.com/support[0m
+[0;38;5;245m░░[0m [0;32m[0m
+[0;38;5;245m░░[0m [0;32mA start job for unit hunlottery.service has begun execution.[0m
+[0;38;5;245m░░[0m [0;32m[0m
+[0;38;5;245m░░[0m [0;32mThe job identifier is 1431460.[0m
+Sep 16 23:14:52 sendusfiles hunlottery[3149102]: Could not execute because the specified command or file was not found.
+Sep 16 23:14:52 sendusfiles hunlottery[3149102]: Possible reasons for this include:
+Sep 16 23:14:52 sendusfiles hunlottery[3149102]:   * You misspelled a built-in dotnet command.
+Sep 16 23:14:52 sendusfiles hunlottery[3149102]:   * You intended to execute a .NET program, but dotnet-/lot/HunLottery.dll does not exist.
+Sep 16 23:14:52 sendusfiles hunlottery[3149102]:   * You intended to run a global tool, but a dotnet-prefixed executable with this name could not be found on the PATH.
+Sep 16 23:14:52 sendusfiles systemd[1]: [0;1;39m[0;1;31m[0;1;39mhunlottery.service: Main process exited, code=exited, status=1/FAILURE[0m
+[0;38;5;245m░░ [0m[0;32mSubject: Unit process exited[0m
+[0;38;5;245m░░[0m [0;32mDefined-By: systemd[0m
+[0;38;5;245m░░[0m [0;32mSupport: http://www.ubuntu.com/support[0m
+[0;38;5;245m░░[0m [0;32m[0m
+[0;38;5;245m░░[0m [0;32mAn ExecStart= process belonging to unit hunlottery.service has exited.[0m
+[0;38;5;245m░░[0m [0;32m[0m
+[0;38;5;245m░░[0m [0;32mThe process' exit code is 'exited' and its exit status is 1.[0m
+Sep 16 23:14:52 sendusfiles systemd[1]: [0;1;38;5;185m[0;1;39m[0;1;38;5;185mhunlottery.service: Failed with result 'exit-code'.[0m
+[0;38;5;245m░░ [0m[0;32mSubject: Unit failed[0m
+[0;38;5;245m░░[0m [0;32mDefined-By: systemd[0m
+[0;38;5;245m░░[0m [0;32mSupport: http://www.ubuntu.com/support[0m
+[0;38;5;245m░░[0m [0;32m[0m
+[0;38;5;245m░░[0m [0;32mThe unit hunlottery.service has entered the 'failed' state with result 'exit-code'.[0m
+Sep 16 23:14:52 sendusfiles systemd[1]: [0;1;31m[0;1;39m[0;1;31mFailed to start hunlottery.service - HunLottery ASP.NET Core App.[0m
+[0;38;5;245m░░ [0m[0;32mSubject: A start job for unit hunlottery.service has failed[0m
+[0;38;5;245m░░[0m [0;32mDefined-By: systemd[0m
+[0;38;5;245m░░[0m [0;32mSupport: http://www.ubuntu.com/support[0m
+[0;38;5;245m░░[0m [0;32m[0m
+[0;38;5;245m░░[0m [0;32mA start job for unit hunlottery.service has finished with a failure.[0m
+[0;38;5;245m░░[0m [0;32m[0m
+[0;38;5;245m░░[0m [0;32mThe job identifier is 1431460 and the job result is failed.[0m
+Sep 16 23:14:52 sendusfiles systemd[1]: hunlottery.service: Consumed 1.037s CPU time.
+[0;38;5;245m░░ [0m[0;32mSubject: Resources consumed by unit runtime[0m
+[0;38;5;245m░░[0m [0;32mDefined-By: systemd[0m
+[0;38;5;245m░░[0m [0;32mSupport: http://www.ubuntu.com/support[0m
+[0;38;5;245m░░[0m [0;32m[0m
+[0;38;5;245m░░[0m [0;32mThe unit hunlottery.service completed and consumed the indicated resources.[0m
+Sep 16 23:15:02 sendusfiles systemd[1]: hunlottery.service: Scheduled restart job, restart counter is at 4.
+[0;38;5;245m░░ [0m[0;32mSubject: Automatic restarting of a unit has been scheduled[0m
+[0;38;5;245m░░[0m [0;32mDefined-By: systemd[0m
+[0;38;5;245m░░[0m [0;32mSupport: http://www.ubuntu.com/support[0m
+[0;38;5;245m░░[0m [0;32m[0m
+[0;38;5;245m░░[0m [0;32mAutomatic restarting of the unit hunlottery.service has been scheduled, as the result for[0m
+[0;38;5;245m░░[0m [0;32mthe configured Restart= setting for the unit.[0m
+Sep 16 23:15:02 sendusfiles systemd[1]: Starting hunlottery.service - HunLottery ASP.NET Core App...
+[0;38;5;245m░░ [0m[0;32mSubject: A start job for unit hunlottery.service has begun execution[0m
+[0;38;5;245m░░[0m [0;32mDefined-By: systemd[0m
+[0;38;5;245m░░[0m [0;32mSupport: http://www.ubuntu.com/support[0m
+[0;38;5;245m░░[0m [0;32m[0m
+[0;38;5;245m░░[0m [0;32mA start job for unit hunlottery.service has begun execution.[0m
+[0;38;5;245m░░[0m [0;32m[0m
+[0;38;5;245m░░[0m [0;32mThe job identifier is 1431547.[0m
+Sep 16 23:15:06 sendusfiles hunlottery[3149125]: Could not execute because the specified command or file was not found.
+Sep 16 23:15:06 sendusfiles hunlottery[3149125]: Possible reasons for this include:
+Sep 16 23:15:06 sendusfiles hunlottery[3149125]:   * You misspelled a built-in dotnet command.
+Sep 16 23:15:06 sendusfiles hunlottery[3149125]:   * You intended to execute a .NET program, but dotnet-/lot/HunLottery.dll does not exist.
+Sep 16 23:15:06 sendusfiles hunlottery[3149125]:   * You intended to run a global tool, but a dotnet-prefixed executable with this name could not be found on the PATH.
+Sep 16 23:15:06 sendusfiles systemd[1]: [0;1;39m[0;1;31m[0;1;39mhunlottery.service: Main process exited, code=exited, status=1/FAILURE[0m
+[0;38;5;245m░░ [0m[0;32mSubject: Unit process exited[0m
+[0;38;5;245m░░[0m [0;32mDefined-By: systemd[0m
+[0;38;5;245m░░[0m [0;32mSupport: http://www.ubuntu.com/support[0m
+[0;38;5;245m░░[0m [0;32m[0m
+[0;38;5;245m░░[0m [0;32mAn ExecStart= process belonging to unit hunlottery.service has exited.[0m
+[0;38;5;245m░░[0m [0;32m[0m
+[0;38;5;245m░░[0m [0;32mThe process' exit code is 'exited' and its exit status is 1.[0m
+Sep 16 23:15:06 sendusfiles systemd[1]: [0;1;38;5;185m[0;1;39m[0;1;38;5;185mhunlottery.service: Failed with result 'exit-code'.[0m
+[0;38;5;245m░░ [0m[0;32mSubject: Unit failed[0m
+[0;38;5;245m░░[0m [0;32mDefined-By: systemd[0m
+[0;38;5;245m░░[0m [0;32mSupport: http://www.ubuntu.com/support[0m
+[0;38;5;245m░░[0m [0;32m[0m
+[0;38;5;245m░░[0m [0;32mThe unit hunlottery.service has entered the 'failed' state with result 'exit-code'.[0m
+Sep 16 23:15:06 sendusfiles systemd[1]: [0;1;31m[0;1;39m[0;1;31mFailed to start hunlottery.service - HunLottery ASP.NET Core App.[0m
+[0;38;5;245m░░ [0m[0;32mSubject: A start job for unit hunlottery.service has failed[0m
+[0;38;5;245m░░[0m [0;32mDefined-By: systemd[0m
+[0;38;5;245m░░[0m [0;32mSupport: http://www.ubuntu.com/support[0m
+[0;38;5;245m░░[0m [0;32m[0m
+[0;38;5;245m░░[0m [0;32mA start job for unit hunlottery.service has finished with a failure.[0m
+[0;38;5;245m░░[0m [0;32m[0m
+[0;38;5;245m░░[0m [0;32mThe job identifier is 1431547 and the job result is failed.[0m
+Sep 16 23:15:06 sendusfiles systemd[1]: hunlottery.service: Consumed 3.726s CPU time.
+[0;38;5;245m░░ [0m[0;32mSubject: Resources consumed by unit runtime[0m
+[0;38;5;245m░░[0m [0;32mDefined-By: systemd[0m
+[0;38;5;245m░░[0m [0;32mSupport: http://www.ubuntu.com/support[0m
+[0;38;5;245m░░[0m [0;32m[0m
+[0;38;5;245m░░[0m [0;32mThe unit hunlottery.service completed and consumed the indicated resources.[0m
+Sep 16 23:15:16 sendusfiles systemd[1]: hunlottery.service: Scheduled restart job, restart counter is at 5.
+[0;38;5;245m░░ [0m[0;32mSubject: Automatic restarting of a unit has been scheduled[0m
+[0;38;5;245m░░[0m [0;32mDefined-By: systemd[0m
+[0;38;5;245m░░[0m [0;32mSupport: http://www.ubuntu.com/support[0m
+[0;38;5;245m░░[0m [0;32m[0m
+[0;38;5;245m░░[0m [0;32mAutomatic restarting of the unit hunlottery.service has been scheduled, as the result for[0m
+[0;38;5;245m░░[0m [0;32mthe configured Restart= setting for the unit.[0m
+Sep 16 23:15:16 sendusfiles systemd[1]: Starting hunlottery.service - HunLottery ASP.NET Core App...
+[0;38;5;245m░░ [0m[0;32mSubject: A start job for unit hunlottery.service has begun execution[0m
+[0;38;5;245m░░[0m [0;32mDefined-By: systemd[0m
+[0;38;5;245m░░[0m [0;32mSupport: http://www.ubuntu.com/support[0m
+[0;38;5;245m░░[0m [0;32m[0m
+[0;38;5;245m░░[0m [0;32mA start job for unit hunlottery.service has begun execution.[0m
+[0;38;5;245m░░[0m [0;32m[0m
+[0;38;5;245m░░[0m [0;32mThe job identifier is 1431634.[0m
+Sep 16 23:15:17 sendusfiles hunlottery[3149144]: Could not execute because the specified command or file was not found.
+Sep 16 23:15:17 sendusfiles hunlottery[3149144]: Possible reasons for this include:
+Sep 16 23:15:17 sendusfiles hunlottery[3149144]:   * You misspelled a built-in dotnet command.
+Sep 16 23:15:17 sendusfiles hunlottery[3149144]:   * You intended to execute a .NET program, but dotnet-/lot/HunLottery.dll does not exist.
+Sep 16 23:15:17 sendusfiles hunlottery[3149144]:   * You intended to run a global tool, but a dotnet-prefixed executable with this name could not be found on the PATH.
+Sep 16 23:15:17 sendusfiles systemd[1]: [0;1;39m[0;1;31m[0;1;39mhunlottery.service: Main process exited, code=exited, status=1/FAILURE[0m
+[0;38;5;245m░░ [0m[0;32mSubject: Unit process exited[0m
+[0;38;5;245m░░[0m [0;32mDefined-By: systemd[0m
+[0;38;5;245m░░[0m [0;32mSupport: http://www.ubuntu.com/support[0m
+[0;38;5;245m░░[0m [0;32m[0m
+[0;38;5;245m░░[0m [0;32mAn ExecStart= process belonging to unit hunlottery.service has exited.[0m
+[0;38;5;245m░░[0m [0;32m[0m
+[0;38;5;245m░░[0m [0;32mThe process' exit code is 'exited' and its exit status is 1.[0m
+Sep 16 23:15:17 sendusfiles systemd[1]: [0;1;38;5;185m[0;1;39m[0;1;38;5;185mhunlottery.service: Failed with result 'exit-code'.[0m
+[0;38;5;245m░░ [0m[0;32mSubject: Unit failed[0m
+[0;38;5;245m░░[0m [0;32mDefined-By: systemd[0m
+[0;38;5;245m░░[0m [0;32mSupport: http://www.ubuntu.com/support[0m
+[0;38;5;245m░░[0m [0;32m[0m
+[0;38;5;245m░░[0m [0;32mThe unit hunlottery.service has entered the 'failed' state with result 'exit-code'.[0m
+Sep 16 23:15:17 sendusfiles systemd[1]: [0;1;31m[0;1;39m[0;1;31mFailed to start hunlottery.service - HunLottery ASP.NET Core App.[0m
+[0;38;5;245m░░ [0m[0;32mSubject: A start job for unit hunlottery.service has failed[0m
+[0;38;5;245m░░[0m [0;32mDefined-By: systemd[0m
+[0;38;5;245m░░[0m [0;32mSupport: http://www.ubuntu.com/support[0m
+[0;38;5;245m░░[0m [0;32m[0m
+[0;38;5;245m░░[0m [0;32mA start job for unit hunlottery.service has finished with a failure.[0m
+[0;38;5;245m░░[0m [0;32m[0m
+[0;38;5;245m░░[0m [0;32mThe job identifier is 1431634 and the job result is failed.[0m
+Sep 16 23:15:17 sendusfiles systemd[1]: hunlottery.service: Consumed 1.028s CPU time.
+[0;38;5;245m░░ [0m[0;32mSubject: Resources consumed by unit runtime[0m
+[0;38;5;245m░░[0m [0;32mDefined-By: systemd[0m
+[0;38;5;245m░░[0m [0;32mSupport: http://www.ubuntu.com/support[0m
+[0;38;5;245m░░[0m [0;32m[0m
+[0;38;5;245m░░[0m [0;32mThe unit hunlottery.service completed and consumed the indicated resources.[0m

@@ -1,0 +1,1206 @@
+@{
+    ViewData["Title"] = "Lottery Number Analysis";
+}
+
+<style>
+    body { 
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%) !important; 
+        margin-bottom: 60px;
+        min-height: 100vh;
+        font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    }
+    
+    .test-style { 
+        color: red !important; 
+        font-size: 20px !important; 
+        background: yellow;
+        padding: 10px;
+        margin: 10px 0;
+        border-radius: 5px;
+    }
+    
+    .lottery-grid {
+        display: grid;
+        grid-template-columns: repeat(7, 1fr);
+        gap: 12px;
+        margin: 20px 0;
+        padding: 30px;
+        background: linear-gradient(135deg, #1e3c72 0%, #2a5298 100%);
+        border-radius: 20px;
+        box-shadow: 0 15px 35px rgba(0,0,0,0.3);
+        border: 3px solid #ffd700;
+        position: relative;
+    }
+    
+    .lottery-grid::before {
+        content: "LOTTERY 6/49";
+        position: absolute;
+        top: -15px;
+        left: 50%;
+        transform: translateX(-50%);
+        background: #ffd700;
+        color: #1e3c72;
+        padding: 8px 20px;
+        border-radius: 20px;
+        font-weight: bold;
+        font-size: 18px;
+        letter-spacing: 2px;
+        box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+    }
+    
+    .lottery-number {
+        width: 60px;
+        height: 60px;
+        border-radius: 50%;
+        background: linear-gradient(145deg, #ffffff, #f8f9fa);
+        border: 4px solid #ffd700;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: bold;
+        font-size: 18px;
+        color: #1e3c72;
+        cursor: pointer;
+        transition: all 0.3s ease;
+        box-shadow: 0 6px 12px rgba(0,0,0,0.15);
+        user-select: none;
+        position: relative;
+        margin: 0 auto;
+    }
+    
+    .lottery-number:hover {
+        transform: translateY(-3px) scale(1.05);
+        box-shadow: 0 8px 16px rgba(0,0,0,0.25);
+        border-color: #ff6b6b;
+    }
+    
+    .lottery-number.selected {
+        background: linear-gradient(145deg, #ff6b6b, #ee5a52);
+        color: white;
+        border-color: #ff4757;
+        transform: scale(1.15);
+        box-shadow: 0 8px 20px rgba(255, 107, 107, 0.5);
+        animation: selectedPulse 0.6s ease-in-out;
+    }
+    
+    .lottery-number.selected:hover {
+        background: linear-gradient(145deg, #ff5252, #e53935);
+        transform: scale(1.2);
+        box-shadow: 0 10px 25px rgba(255, 107, 107, 0.6);
+    }
+    
+    @@keyframes selectedPulse {
+        0% { transform: scale(1); }
+        50% { transform: scale(1.3); }
+        100% { transform: scale(1.15); }
+    }
+    
+    .card {
+        border: none;
+        border-radius: 20px;
+        overflow: hidden;
+        background: rgba(255, 255, 255, 0.95);
+        backdrop-filter: blur(10px);
+        box-shadow: 0 20px 40px rgba(0,0,0,0.1);
+        border: 2px solid rgba(255, 255, 255, 0.2);
+        margin-bottom: 20px;
+    }
+    
+    .card-header {
+        border-radius: 20px 20px 0 0 !important;
+        border: none;
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        padding: 1.5rem;
+        color: white !important;
+    }
+    
+    .card-body {
+        padding: 2.5rem;
+        background: rgba(255, 255, 255, 0.9);
+    }
+    
+    .btn {
+        border-radius: 15px;
+        font-weight: bold;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        transition: all 0.3s ease;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.2);
+    }
+    
+    .btn:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 6px 20px rgba(0,0,0,0.3);
+    }
+    
+    .btn-success {
+        background: linear-gradient(135deg, #28a745, #20c997);
+        border: none;
+    }
+    
+    .btn-warning {
+        background: linear-gradient(135deg, #ffc107, #fd7e14);
+        border: none;
+        color: white;
+    }
+    
+    .btn-outline-secondary {
+        border: 2px solid #6c757d;
+        color: #6c757d;
+        background: transparent;
+    }
+    
+    .btn-outline-secondary:hover {
+        background: #6c757d;
+        color: white;
+    }
+    
+    .alert {
+        border-radius: 15px;
+        border: none;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+    
+    .form-select {
+        border-radius: 10px;
+        border: 2px solid #e9ecef;
+        padding: 10px 15px;
+        font-weight: 500;
+    }
+    
+    .form-select:focus {
+        border-color: #667eea;
+        box-shadow: 0 0 0 0.2rem rgba(102, 126, 234, 0.25);
+    }
+    
+    /* Report Table Styling */
+    .report-table {
+        font-size: 14px;
+        border-collapse: separate;
+        border-spacing: 0;
+        border-radius: 10px;
+        overflow: hidden;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        margin-top: 20px;
+    }
+    
+    .report-table thead th {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        font-weight: bold;
+        text-align: center;
+        padding: 15px 8px;
+        border: none;
+        font-size: 13px;
+        letter-spacing: 0.5px;
+        text-transform: uppercase;
+    }
+    
+    .report-table tbody td {
+        padding: 12px 8px;
+        border: none;
+        border-bottom: 1px solid #e9ecef;
+        text-align: center;
+        vertical-align: middle;
+        font-weight: 500;
+    }
+    
+    .report-table tbody tr {
+        transition: all 0.3s ease;
+    }
+    
+    .report-table tbody tr:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 4px 12px rgba(0,0,0,0.15);
+    }
+    
+    .report-table tbody tr:nth-child(even) {
+        background-color: #f8f9fa;
+    }
+    
+    .report-table tbody tr:nth-child(odd) {
+        background-color: #ffffff;
+    }
+    
+    /* Match result columns styling */
+    .report-table tbody td:nth-child(7),
+    .report-table tbody td:nth-child(8),
+    .report-table tbody td:nth-child(9),
+    .report-table tbody td:nth-child(10),
+    .report-table tbody td:nth-child(11) {
+        font-family: 'Courier New', monospace;
+        font-weight: bold;
+        font-size: 13px;
+        min-width: 120px;
+    }
+    
+    /* Sequence and date columns */
+    .report-table tbody td:nth-child(1),
+    .report-table tbody td:nth-child(2) {
+        font-weight: 600;
+        color: #495057;
+    }
+    
+    /* Numbers columns */
+    .report-table tbody td:nth-child(3),
+    .report-table tbody td:nth-child(5) {
+        font-family: 'Courier New', monospace;
+        font-weight: bold;
+        color: #212529;
+    }
+    
+    /* Matches column */
+    .report-table tbody td:nth-child(6) {
+        font-weight: bold;
+        font-size: 16px;
+        color: #495057;
+    }
+    
+    /* Responsive table container */
+    .table-responsive {
+        border-radius: 10px;
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        background: white;
+    }
+    
+    /* Match type specific styling */
+    .report-table .table-info {
+        background: linear-gradient(135deg, #e3f2fd 0%, #bbdefb 100%) !important;
+        border-left: 4px solid #2196f3;
+    }
+    
+    .report-table .table-success {
+        background: linear-gradient(135deg, #e8f5e8 0%, #c8e6c9 100%) !important;
+        border-left: 4px solid #4caf50;
+    }
+    
+    .report-table .table-warning {
+        background: linear-gradient(135deg, #fff8e1 0%, #ffecb3 100%) !important;
+        border-left: 4px solid #ff9800;
+    }
+    
+    .report-table .table-primary {
+        background: linear-gradient(135deg, #e3f2fd 0%, #90caf9 100%) !important;
+        border-left: 4px solid #2196f3;
+    }
+    
+    .report-table .table-danger {
+        background: linear-gradient(135deg, #ffebee 0%, #ffcdd2 100%) !important;
+        border-left: 4px solid #f44336;
+    }
+    
+    /* Report section header */
+    .report-header {
+        background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+        color: white;
+        padding: 20px;
+        border-radius: 10px 10px 0 0;
+        margin-bottom: 0;
+    }
+    
+    .report-header h4 {
+        margin: 0;
+        font-weight: bold;
+        text-shadow: 0 2px 4px rgba(0,0,0,0.3);
+    }
+    
+    /* Statistics cards */
+    .stats-card {
+        background: linear-gradient(135deg, #f8f9fa 0%, #e9ecef 100%);
+        border: 2px solid #dee2e6;
+        border-radius: 10px;
+        padding: 15px;
+        margin: 10px 0;
+        text-align: center;
+        transition: all 0.3s ease;
+    }
+    
+    .stats-card:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+    }
+    
+    .stats-number {
+        font-size: 24px;
+        font-weight: bold;
+        margin-bottom: 5px;
+    }
+    
+    .stats-label {
+        font-size: 12px;
+        text-transform: uppercase;
+        letter-spacing: 1px;
+        color: #6c757d;
+    }
+</style>
+
+<div class="container-fluid">
+    
+    <div class="row">
+        <div class="col-lg-8">
+            <div class="card shadow-lg">
+                <div class="card-header bg-primary text-white">
+                    <h3 class="mb-0">
+                        <i class="fas fa-ticket-alt"></i> Select Your 20 Numbers
+                    </h3>
+                </div>
+                <div class="card-body">
+                    <!-- Selection Counter and Filters -->
+                    <div class="row mb-4">
+                        <div class="col-md-3">
+                            <div class="alert alert-info">
+                                <strong>Selected: <span id="selectedCount">20</span> numbers</strong>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="form-group">
+                                <label for="minMatch">Minimum Match:</label>
+                                <select id="minMatch" class="form-select">
+                                    <option value="3">3 numbers</option>
+                                    <option value="4">4 numbers</option>
+                                    <option value="5">5 numbers</option>
+                                    <option value="6">6 numbers</option>
+                                </select>
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="form-group">
+                                <label for="dateFrom">Date From:</label>
+                                <input type="date" id="dateFrom" class="form-control" />
+                            </div>
+                        </div>
+                        <div class="col-md-3">
+                            <div class="form-group">
+                                <label for="dateTo">Date To:</label>
+                                <input type="date" id="dateTo" class="form-control" />
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Lottery Numbers Grid -->
+                    <div class="lottery-grid">
+                        <div class="lottery-number selected" data-number="1">1</div>
+                        <div class="lottery-number" data-number="2">2</div>
+                        <div class="lottery-number selected" data-number="3">3</div>
+                        <div class="lottery-number" data-number="4">4</div>
+                        <div class="lottery-number" data-number="5">5</div>
+                        <div class="lottery-number" data-number="6">6</div>
+                        <div class="lottery-number selected" data-number="7">7</div>
+                        <div class="lottery-number selected" data-number="8">8</div>
+                        <div class="lottery-number" data-number="9">9</div>
+                        <div class="lottery-number" data-number="10">10</div>
+                        <div class="lottery-number" data-number="11">11</div>
+                        <div class="lottery-number" data-number="12">12</div>
+                        <div class="lottery-number selected" data-number="13">13</div>
+                        <div class="lottery-number" data-number="14">14</div>
+                        <div class="lottery-number selected" data-number="15">15</div>
+                        <div class="lottery-number" data-number="16">16</div>
+                        <div class="lottery-number" data-number="17">17</div>
+                        <div class="lottery-number" data-number="18">18</div>
+                        <div class="lottery-number" data-number="19">19</div>
+                        <div class="lottery-number" data-number="20">20</div>
+                        <div class="lottery-number selected" data-number="21">21</div>
+                        <div class="lottery-number selected" data-number="22">22</div>
+                        <div class="lottery-number" data-number="23">23</div>
+                        <div class="lottery-number" data-number="24">24</div>
+                        <div class="lottery-number" data-number="25">25</div>
+                        <div class="lottery-number" data-number="26">26</div>
+                        <div class="lottery-number" data-number="27">27</div>
+                        <div class="lottery-number selected" data-number="28">28</div>
+                        <div class="lottery-number" data-number="29">29</div>
+                        <div class="lottery-number selected" data-number="30">30</div>
+                        <div class="lottery-number selected" data-number="31">31</div>
+                        <div class="lottery-number" data-number="32">32</div>
+                        <div class="lottery-number" data-number="33">33</div>
+                        <div class="lottery-number selected" data-number="34">34</div>
+                        <div class="lottery-number selected" data-number="35">35</div>
+                        <div class="lottery-number" data-number="36">36</div>
+                        <div class="lottery-number selected" data-number="37">37</div>
+                        <div class="lottery-number" data-number="38">38</div>
+                        <div class="lottery-number" data-number="39">39</div>
+                        <div class="lottery-number" data-number="40">40</div>
+                        <div class="lottery-number selected" data-number="41">41</div>
+                        <div class="lottery-number selected" data-number="42">42</div>
+                        <div class="lottery-number" data-number="43">43</div>
+                        <div class="lottery-number selected" data-number="44">44</div>
+                        <div class="lottery-number selected" data-number="45">45</div>
+                        <div class="lottery-number" data-number="46">46</div>
+                        <div class="lottery-number selected" data-number="47">47</div>
+                        <div class="lottery-number selected" data-number="48">48</div>
+                        <div class="lottery-number selected" data-number="49">49</div>
+                    </div>
+
+                    <!-- Action Buttons -->
+                    <div class="row mb-4">
+                        <div class="col-md-4">
+                            <button id="generateCovering" class="btn btn-success btn-lg w-100">
+                                <i class="fas fa-calculator"></i> Generate Covering Numbers
+                            </button>
+                        </div>
+                        <div class="col-md-4">
+                            <button id="analyzeWinning" class="btn btn-warning btn-lg w-100">
+                                <i class="fas fa-chart-line"></i> Analyze Winning Numbers
+                            </button>
+                        </div>
+                        <div class="col-md-4">
+                            <button id="clearSelection" class="btn btn-outline-secondary btn-lg w-100">
+                                <i class="fas fa-eraser"></i> Clear Selection
+                            </button>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Results Panel -->
+        <div class="col-lg-4">
+            <div class="card shadow-lg">
+                <div class="report-header">
+                    <h4>
+                        <i class="fas fa-chart-bar"></i> Analysis Results
+                    </h4>
+                </div>
+                <div class="card-body">
+                    <div id="resultsContent">
+                        <div class="text-center text-muted">
+                            <i class="fas fa-info-circle fa-3x mb-3"></i>
+                            <p>Select 20 numbers and generate covering numbers to see results here.</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+// Simple, reliable JavaScript
+let selectedNumbers = [3, 7, 8, 13, 15, 21, 22, 28, 30, 31, 34, 35, 37, 41, 42, 44, 45, 47, 48, 49];
+let currentAnalysisOffset = 0;
+let totalMatches2AllPages = 0;
+let totalMatches3AllPages = 0;
+let totalMatches4AllPages = 0;
+let totalMatches5AllPages = 0;
+let totalMatches6AllPages = 0;
+
+// Initialize when page loads
+window.onload = function() {
+    console.log('Page loaded, initializing...');
+    updateSelectedCount();
+    loadDateRange();
+    
+    // Add click handlers to all lottery numbers
+    const numbers = document.querySelectorAll('.lottery-number');
+    numbers.forEach(function(element) {
+        element.onclick = function() {
+            const number = parseInt(this.getAttribute('data-number'));
+            console.log('Clicked number:', number);
+            toggleNumber(number);
+        };
+    });
+    
+    // Add button handlers
+    document.getElementById('generateCovering').onclick = function() {
+        console.log('Generate clicked');
+        generateCoveringNumbers();
+    };
+    
+    document.getElementById('analyzeWinning').onclick = function() {
+        console.log('Analyze clicked');
+        analyzeWinningNumbers();
+    };
+    
+    document.getElementById('clearSelection').onclick = function() {
+        console.log('Clear clicked');
+        clearSelection();
+    };
+};
+
+function toggleNumber(number) {
+    const index = selectedNumbers.indexOf(number);
+    const element = document.querySelector('.lottery-number[data-number="' + number + '"]');
+    
+    if (index > -1) {
+        // Deselect
+        selectedNumbers.splice(index, 1);
+        element.classList.remove('selected');
+        console.log('Deselected:', number);
+    } else {
+        // Select (no limit)
+        selectedNumbers.push(number);
+        element.classList.add('selected');
+        console.log('Selected:', number);
+    }
+    
+    selectedNumbers.sort(function(a, b) { return a - b; });
+    updateSelectedCount();
+}
+
+function updateSelectedCount() {
+    document.getElementById('selectedCount').textContent = selectedNumbers.length;
+    console.log('Count updated:', selectedNumbers.length);
+}
+
+function loadDateRange() {
+    fetch('/Lottery/GetDateRange')
+        .then(response => response.json())
+        .then(data => {
+            if (data.success) {
+                document.getElementById('dateFrom').setAttribute('min', data.minDate);
+                document.getElementById('dateFrom').setAttribute('max', data.maxDate);
+                document.getElementById('dateTo').setAttribute('min', data.minDate);
+                document.getElementById('dateTo').setAttribute('max', data.maxDate);
+            }
+        })
+        .catch(error => {
+            console.error('Error loading date range:', error);
+        });
+}
+
+function clearSelection() {
+    selectedNumbers = [];
+    const numbers = document.querySelectorAll('.lottery-number');
+    numbers.forEach(function(element) {
+        element.classList.remove('selected');
+    });
+    updateSelectedCount();
+    document.getElementById('resultsContent').innerHTML = '<div class="text-center text-muted"><i class="fas fa-info-circle fa-3x mb-3"></i><p>Select 20 numbers and generate covering numbers to see results here.</p></div>';
+}
+
+function generateCoveringNumbers() {
+    const button = document.getElementById('generateCovering');
+    button.disabled = true;
+    button.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Generating...';
+    
+    // Call the real API
+    fetch('/Lottery/GenerateCoveringNumbers', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+            selectedNumbers: selectedNumbers,
+            vCount: selectedNumbers.length,
+            k: 6,
+            t: parseInt(document.getElementById('minMatch').value)
+        })
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            // Fetch all covering numbers from database
+            fetch('/Lottery/GetAllCoveringNumbers')
+                .then(response => response.json())
+                .then(dbData => {
+                    if (dbData.success) {
+                        const coveringNumbers = dbData.coveringNumbers;
+                        
+                        let html = '<div class="alert alert-success"><h5><i class="fas fa-check-circle"></i> Covering Numbers Generated!</h5><p><strong>Total covering numbers:</strong> ' + coveringNumbers.length + '</p><p><em>Based on your ' + selectedNumbers.length + ' selected numbers</em></p></div>';
+                        
+                        // Display all covering numbers, 8 per line, aligned in columns
+                        html += '<h6>All Covering Numbers:</h6>';
+                        html += '<style>';
+                        html += '.covering-numbers-display { font-family: monospace; }';
+                        html += '.combo-line { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 8px; padding: 8px; background-color: #f8f9fa; border-radius: 4px; }';
+                        html += '.combo-item { width: 140px; text-align: left; padding: 4px 8px; background-color: white; border: 1px solid #dee2e6; border-radius: 3px; font-weight: bold; }';
+                        html += '</style>';
+                        html += '<div class="covering-numbers-display">';
+                        
+                        for (let i = 0; i < coveringNumbers.length; i += 8) {
+                            const lineCombos = coveringNumbers.slice(i, i + 8);
+                            html += '<div class="combo-line">';
+                            lineCombos.forEach(function(combo) {
+                                html += '<div class="combo-item">' + combo.coveringCombo + '</div>';
+                            });
+                            html += '</div>';
+                        }
+                        
+                        html += '</div>';
+                        document.getElementById('resultsContent').innerHTML = html;
+                    } else {
+                        document.getElementById('resultsContent').innerHTML = '<div class="alert alert-danger"><h5><i class="fas fa-exclamation-triangle"></i> Error</h5><p>' + dbData.error + '</p></div>';
+                    }
+                })
+                .catch(error => {
+                    console.error('Error fetching covering numbers:', error);
+                    document.getElementById('resultsContent').innerHTML = '<div class="alert alert-danger"><h5><i class="fas fa-exclamation-triangle"></i> Error</h5><p>Failed to fetch covering numbers from database</p></div>';
+                });
+        } else {
+            document.getElementById('resultsContent').innerHTML = '<div class="alert alert-danger"><h5><i class="fas fa-exclamation-triangle"></i> Error</h5><p>' + data.error + '</p></div>';
+        }
+    })
+    .catch(error => {
+        console.error('Error:', error);
+        document.getElementById('resultsContent').innerHTML = '<div class="alert alert-danger"><h5><i class="fas fa-exclamation-triangle"></i> Error</h5><p>Failed to generate covering numbers</p></div>';
+    })
+    .finally(() => {
+        button.disabled = false;
+        button.innerHTML = '<i class="fas fa-calculator"></i> Generate Covering Numbers';
+    });
+}
+
+function analyzeWinningNumbers() {
+    const button = document.getElementById('analyzeWinning');
+    button.disabled = true;
+    button.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Analyzing...';
+    
+    // Reset offset and total matches for new analysis
+    currentAnalysisOffset = 0;
+    totalMatches2AllPages = 0;
+    totalMatches3AllPages = 0;
+    totalMatches4AllPages = 0;
+    totalMatches5AllPages = 0;
+    totalMatches6AllPages = 0;
+    
+    // Call the real API
+    fetch('/Lottery/AnalyzeWinningNumbers', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+            selectedNumbers: selectedNumbers,
+            vCount: selectedNumbers.length,
+            k: 6,
+            t: parseInt(document.getElementById('minMatch').value),
+            minMatch: parseInt(document.getElementById('minMatch').value),
+            dateFrom: document.getElementById('dateFrom').value ? new Date(document.getElementById('dateFrom').value + 'T00:00:00.000Z') : null,
+            dateTo: document.getElementById('dateTo').value ? new Date(document.getElementById('dateTo').value + 'T23:59:59.999Z') : null
+        })
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            // Store the next offset for continue functionality
+            if (data.details && data.details.nextOffset !== undefined) {
+                currentAnalysisOffset = data.details.nextOffset;
+            }
+            
+            // Accumulate matches from this page
+            if (data.details && data.details.individualMatches2 !== undefined) {
+                totalMatches2AllPages += data.details.individualMatches2;
+            }
+            if (data.details && data.details.individualMatches3 !== undefined) {
+                totalMatches3AllPages += data.details.individualMatches3;
+            }
+            if (data.details && data.details.individualMatches4 !== undefined) {
+                totalMatches4AllPages += data.details.individualMatches4;
+            }
+            if (data.details && data.details.individualMatches5 !== undefined) {
+                totalMatches5AllPages += data.details.individualMatches5;
+            }
+            if (data.details && data.details.individualMatches6 !== undefined) {
+                totalMatches6AllPages += data.details.individualMatches6;
+            }
+            
+            let html = '<div class="alert alert-info"><h5><i class="fas fa-chart-line"></i> Analysis Progress</h5>';
+            html += '<p><strong>' + data.message + '</strong></p>';
+            
+            if (data.details) {
+                html += '<div class="row">';
+                html += '<div class="col-md-6">';
+                html += '<h6>Processing Details:</h6>';
+                html += '<ul class="list-unstyled small">';
+                html += '<li><strong>Processed Records:</strong> ' + data.details.processedLottoRecords + ' / ' + data.details.totalLottoRecords + '</li>';
+                html += '<li><strong>Covering Numbers:</strong> ' + data.details.coveringNumbersCount + '</li>';
+                html += '<li><strong>Total Comparisons:</strong> ' + data.details.totalComparisons.toLocaleString() + '</li>';
+                html += '</ul>';
+                html += '</div>';
+                html += '<div class="col-md-6">';
+                html += '<h6>Match Results:</h6>';
+                html += '<ul class="list-unstyled small">';
+                html += '<li><strong>Individual 3-Matches:</strong> ' + data.details.individualMatches + '</li>';
+                html += '<li><strong>Total Comparisons:</strong> ' + data.details.totalComparisons + '</li>';
+                html += '</ul>';
+                html += '</div>';
+                html += '</div>';
+                
+                if (data.comparisons && data.comparisons.length > 0) {
+                    html += '<div class="mt-4">';
+                    html += '<h5><i class="fas fa-table"></i> Comparison Results</h5>';
+                    html += '<div class="table-responsive">';
+                    html += '<table class="report-table">';
+                    html += '<thead><tr><th>Lotto Sequence</th><th>Draw Date</th><th>Lotto Numbers</th><th>Covering Sequence</th><th>Covering Numbers</th><th>Matches</th><th>2-Match Result</th><th>3-Match Result</th><th>4-Match Result</th><th>5-Match Result</th><th>6-Match Result</th></tr></thead>';
+                    html += '<tbody>';
+                    data.comparisons.forEach(function(comp) {
+                        // Show all rows, style based on match (priority: 6 > 5 > 4 > 3 > 2)
+                        var rowClass = '';
+                        if (comp.isMatch6) {
+                            rowClass = 'table-danger'; // 6 matches - red
+                        } else if (comp.isMatch5) {
+                            rowClass = 'table-primary'; // 5 matches - blue
+                        } else if (comp.isMatch4) {
+                            rowClass = 'table-warning'; // 4 matches - yellow
+                        } else if (comp.isMatch3) {
+                            rowClass = 'table-success'; // 3 matches - green
+                        } else if (comp.isMatch2) {
+                            rowClass = 'table-info'; // 2 matches - light blue
+                        }
+                        html += '<tr class="' + rowClass + '">';
+                        html += '<td>' + comp.lottoSequence + '</td>';
+                        html += '<td>' + comp.lottoDrawDate + '</td>';
+                        html += '<td>' + comp.lottoNumbers + '</td>';
+                        html += '<td>' + comp.coveringSequence + '</td>';
+                        html += '<td>' + comp.coveringNumbers + '</td>';
+                        html += '<td>' + comp.matches + '</td>';
+                        html += '<td><strong>' + comp.message2 + '</strong></td>';
+                        html += '<td><strong>' + comp.message3 + '</strong></td>';
+                        html += '<td><strong>' + comp.message4 + '</strong></td>';
+                        html += '<td><strong>' + comp.message5 + '</strong></td>';
+                        html += '<td><strong>' + comp.message6 + '</strong></td>';
+                        html += '</tr>';
+                    });
+                    html += '</tbody></table>';
+                    html += '</div>';
+                    html += '</div>';
+                }
+                
+                if (data.continueAnalysis) {
+                    // Calculate matches on this page
+                    let matches2OnPage = 0;
+                    let matches3OnPage = 0;
+                    let matches4OnPage = 0;
+                    let matches5OnPage = 0;
+                    let matches6OnPage = 0;
+                    let nonMatchesOnPage = 0;
+                    if (data.comparisons) {
+                        data.comparisons.forEach(function(comp) {
+                            if (comp.isMatch6) {
+                                matches6OnPage++;
+                            } else if (comp.isMatch5) {
+                                matches5OnPage++;
+                            } else if (comp.isMatch4) {
+                                matches4OnPage++;
+                            } else if (comp.isMatch3) {
+                                matches3OnPage++;
+                            } else if (comp.isMatch2) {
+                                matches2OnPage++;
+                            } else {
+                                nonMatchesOnPage++;
+                            }
+                        });
+                    }
+                    
+                    html += '<div class="mt-3">';
+                    html += '<div class="row">';
+                    html += '<div class="col-md-8">';
+                    html += '<button class="btn btn-primary me-2" onclick="continueAnalysis()">Continue Analysis (Next 80 Records)</button>';
+                    html += '<button class="btn btn-danger" onclick="goToEnd()">Go to End</button>';
+                    html += '<p class="small text-muted mt-2">Click to continue processing the remaining ' + (data.details.totalLottoRecords - data.details.processedLottoRecords) + ' records, or "Go to End" to process all remaining records at once</p>';
+                    html += '</div>';
+                    html += '<div class="col-md-4">';
+                    html += '<div class="card bg-light">';
+                    html += '<div class="card-body p-2">';
+                    html += '<h6 class="card-title mb-1">This Page:</h6>';
+                    html += '<div class="row text-center">';
+                    html += '<div class="col-2">';
+                    html += '<div class="text-info"><strong>' + matches2OnPage + '</strong></div>';
+                    html += '<small>2-Matches</small>';
+                    html += '</div>';
+                    html += '<div class="col-2">';
+                    html += '<div class="text-success"><strong>' + matches3OnPage + '</strong></div>';
+                    html += '<small>3-Matches</small>';
+                    html += '</div>';
+                    html += '<div class="col-2">';
+                    html += '<div class="text-warning"><strong>' + matches4OnPage + '</strong></div>';
+                    html += '<small>4-Matches</small>';
+                    html += '</div>';
+                    html += '<div class="col-2">';
+                    html += '<div class="text-primary"><strong>' + matches5OnPage + '</strong></div>';
+                    html += '<small>5-Matches</small>';
+                    html += '</div>';
+                    html += '<div class="col-2">';
+                    html += '<div class="text-danger"><strong>' + matches6OnPage + '</strong></div>';
+                    html += '<small>6-Matches</small>';
+                    html += '</div>';
+                    html += '<div class="col-2">';
+                    html += '<div class="text-muted"><strong>' + nonMatchesOnPage + '</strong></div>';
+                    html += '<small>Non-Matches</small>';
+                    html += '</div>';
+                    html += '</div>';
+                    html += '</div>';
+                    html += '</div>';
+                    html += '</div>';
+                    html += '</div>';
+                    html += '</div>';
+                } else {
+                    html += '<div class="alert alert-success mt-3"><strong>Analysis Complete!</strong> All records have been processed.</div>';
+                    html += '<div class="alert alert-info mt-2">';
+                    html += '<h6><i class="fas fa-trophy"></i> Total Matches Found Across All Pages:</h6>';
+                    html += '<div class="row">';
+                    html += '<div class="col-md-2"><p class="mb-1"><strong>' + totalMatches2AllPages + '</strong> total 2-number matches found.</p></div>';
+                    html += '<div class="col-md-2"><p class="mb-1"><strong>' + totalMatches3AllPages + '</strong> total 3-number matches found.</p></div>';
+                    html += '<div class="col-md-2"><p class="mb-1"><strong>' + totalMatches4AllPages + '</strong> total 4-number matches found.</p></div>';
+                    html += '<div class="col-md-2"><p class="mb-1"><strong>' + totalMatches5AllPages + '</strong> total 5-number matches found.</p></div>';
+                    html += '<div class="col-md-2"><p class="mb-1"><strong>' + totalMatches6AllPages + '</strong> total 6-number matches found.</p></div>';
+                    html += '</div>';
+                    html += '</div>';
+                }
+            }
+            
+            html += '</div>';
+            document.getElementById('resultsContent').innerHTML = html;
+        } else {
+            document.getElementById('resultsContent').innerHTML = '<div class="alert alert-danger"><h5><i class="fas fa-exclamation-triangle"></i> Error</h5><p>' + data.error + '</p></div>';
+        }
+    })
+    .catch(error => {
+        console.error('Error:', error);
+        document.getElementById('resultsContent').innerHTML = '<div class="alert alert-danger"><h5><i class="fas fa-exclamation-triangle"></i> Error</h5><p>Failed to analyze winning numbers</p></div>';
+    })
+    .finally(() => {
+        button.disabled = false;
+        button.innerHTML = '<i class="fas fa-chart-line"></i> Analyze Winning Numbers';
+    });
+}
+
+function continueAnalysis() {
+    const button = document.getElementById('analyzeWinning');
+    button.disabled = true;
+    button.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Continuing Analysis...';
+    
+    // Call the same API - it will continue from where it left off
+    fetch('/Lottery/AnalyzeWinningNumbers', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+            selectedNumbers: selectedNumbers,
+            vCount: selectedNumbers.length,
+            k: 6,
+            t: parseInt(document.getElementById('minMatch').value),
+            minMatch: parseInt(document.getElementById('minMatch').value),
+            offset: currentAnalysisOffset,
+            dateFrom: document.getElementById('dateFrom').value || null,
+            dateTo: document.getElementById('dateTo').value || null
+        })
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            // Store the next offset for continue functionality
+            if (data.details && data.details.nextOffset !== undefined) {
+                currentAnalysisOffset = data.details.nextOffset;
+            }
+            
+            // Accumulate matches from this page
+            if (data.details && data.details.individualMatches2 !== undefined) {
+                totalMatches2AllPages += data.details.individualMatches2;
+            }
+            if (data.details && data.details.individualMatches3 !== undefined) {
+                totalMatches3AllPages += data.details.individualMatches3;
+            }
+            if (data.details && data.details.individualMatches4 !== undefined) {
+                totalMatches4AllPages += data.details.individualMatches4;
+            }
+            if (data.details && data.details.individualMatches5 !== undefined) {
+                totalMatches5AllPages += data.details.individualMatches5;
+            }
+            if (data.details && data.details.individualMatches6 !== undefined) {
+                totalMatches6AllPages += data.details.individualMatches6;
+            }
+            
+            let html = '<div class="alert alert-info"><h5><i class="fas fa-chart-line"></i> Analysis Progress</h5>';
+            html += '<p><strong>' + data.message + '</strong></p>';
+            
+            if (data.details) {
+                html += '<div class="row">';
+                html += '<div class="col-md-6">';
+                html += '<h6>Processing Details:</h6>';
+                html += '<ul class="list-unstyled small">';
+                html += '<li><strong>Processed Records:</strong> ' + data.details.processedLottoRecords + ' / ' + data.details.totalLottoRecords + '</li>';
+                html += '<li><strong>Covering Numbers:</strong> ' + data.details.coveringNumbersCount + '</li>';
+                html += '<li><strong>Total Comparisons:</strong> ' + data.details.totalComparisons.toLocaleString() + '</li>';
+                html += '</ul>';
+                html += '</div>';
+                html += '<div class="col-md-6">';
+                html += '<h6>Match Results:</h6>';
+                html += '<ul class="list-unstyled small">';
+                html += '<li><strong>Individual 3-Matches:</strong> ' + data.details.individualMatches + '</li>';
+                html += '<li><strong>Total Comparisons:</strong> ' + data.details.totalComparisons + '</li>';
+                html += '</ul>';
+                html += '</div>';
+                html += '</div>';
+                
+                if (data.comparisons && data.comparisons.length > 0) {
+                    html += '<div class="mt-4">';
+                    html += '<h5><i class="fas fa-table"></i> Comparison Results</h5>';
+                    html += '<div class="table-responsive">';
+                    html += '<table class="report-table">';
+                    html += '<thead><tr><th>Lotto Sequence</th><th>Draw Date</th><th>Lotto Numbers</th><th>Covering Sequence</th><th>Covering Numbers</th><th>Matches</th><th>2-Match Result</th><th>3-Match Result</th><th>4-Match Result</th><th>5-Match Result</th><th>6-Match Result</th></tr></thead>';
+                    html += '<tbody>';
+                    data.comparisons.forEach(function(comp) {
+                        // Show all rows, style based on match (priority: 6 > 5 > 4 > 3 > 2)
+                        var rowClass = '';
+                        if (comp.isMatch6) {
+                            rowClass = 'table-danger'; // 6 matches - red
+                        } else if (comp.isMatch5) {
+                            rowClass = 'table-primary'; // 5 matches - blue
+                        } else if (comp.isMatch4) {
+                            rowClass = 'table-warning'; // 4 matches - yellow
+                        } else if (comp.isMatch3) {
+                            rowClass = 'table-success'; // 3 matches - green
+                        } else if (comp.isMatch2) {
+                            rowClass = 'table-info'; // 2 matches - light blue
+                        }
+                        html += '<tr class="' + rowClass + '">';
+                        html += '<td>' + comp.lottoSequence + '</td>';
+                        html += '<td>' + comp.lottoDrawDate + '</td>';
+                        html += '<td>' + comp.lottoNumbers + '</td>';
+                        html += '<td>' + comp.coveringSequence + '</td>';
+                        html += '<td>' + comp.coveringNumbers + '</td>';
+                        html += '<td>' + comp.matches + '</td>';
+                        html += '<td><strong>' + comp.message2 + '</strong></td>';
+                        html += '<td><strong>' + comp.message3 + '</strong></td>';
+                        html += '<td><strong>' + comp.message4 + '</strong></td>';
+                        html += '<td><strong>' + comp.message5 + '</strong></td>';
+                        html += '<td><strong>' + comp.message6 + '</strong></td>';
+                        html += '</tr>';
+                    });
+                    html += '</tbody></table>';
+                    html += '</div>';
+                    html += '</div>';
+                }
+                
+                if (data.continueAnalysis) {
+                    // Calculate matches on this page
+                    let matches2OnPage = 0;
+                    let matches3OnPage = 0;
+                    let matches4OnPage = 0;
+                    let matches5OnPage = 0;
+                    let matches6OnPage = 0;
+                    let nonMatchesOnPage = 0;
+                    if (data.comparisons) {
+                        data.comparisons.forEach(function(comp) {
+                            if (comp.isMatch6) {
+                                matches6OnPage++;
+                            } else if (comp.isMatch5) {
+                                matches5OnPage++;
+                            } else if (comp.isMatch4) {
+                                matches4OnPage++;
+                            } else if (comp.isMatch3) {
+                                matches3OnPage++;
+                            } else if (comp.isMatch2) {
+                                matches2OnPage++;
+                            } else {
+                                nonMatchesOnPage++;
+                            }
+                        });
+                    }
+                    
+                    html += '<div class="mt-3">';
+                    html += '<div class="row">';
+                    html += '<div class="col-md-8">';
+                    html += '<button class="btn btn-primary me-2" onclick="continueAnalysis()">Continue Analysis (Next 80 Records)</button>';
+                    html += '<button class="btn btn-danger" onclick="goToEnd()">Go to End</button>';
+                    html += '<p class="small text-muted mt-2">Click to continue processing the remaining ' + (data.details.totalLottoRecords - data.details.processedLottoRecords) + ' records, or "Go to End" to process all remaining records at once</p>';
+                    html += '</div>';
+                    html += '<div class="col-md-4">';
+                    html += '<div class="card bg-light">';
+                    html += '<div class="card-body p-2">';
+                    html += '<h6 class="card-title mb-1">This Page:</h6>';
+                    html += '<div class="row text-center">';
+                    html += '<div class="col-2">';
+                    html += '<div class="text-info"><strong>' + matches2OnPage + '</strong></div>';
+                    html += '<small>2-Matches</small>';
+                    html += '</div>';
+                    html += '<div class="col-2">';
+                    html += '<div class="text-success"><strong>' + matches3OnPage + '</strong></div>';
+                    html += '<small>3-Matches</small>';
+                    html += '</div>';
+                    html += '<div class="col-2">';
+                    html += '<div class="text-warning"><strong>' + matches4OnPage + '</strong></div>';
+                    html += '<small>4-Matches</small>';
+                    html += '</div>';
+                    html += '<div class="col-2">';
+                    html += '<div class="text-primary"><strong>' + matches5OnPage + '</strong></div>';
+                    html += '<small>5-Matches</small>';
+                    html += '</div>';
+                    html += '<div class="col-2">';
+                    html += '<div class="text-danger"><strong>' + matches6OnPage + '</strong></div>';
+                    html += '<small>6-Matches</small>';
+                    html += '</div>';
+                    html += '<div class="col-2">';
+                    html += '<div class="text-muted"><strong>' + nonMatchesOnPage + '</strong></div>';
+                    html += '<small>Non-Matches</small>';
+                    html += '</div>';
+                    html += '</div>';
+                    html += '</div>';
+                    html += '</div>';
+                    html += '</div>';
+                    html += '</div>';
+                    html += '</div>';
+                } else {
+                    html += '<div class="alert alert-success mt-3"><strong>Analysis Complete!</strong> All records have been processed.</div>';
+                    html += '<div class="alert alert-info mt-2">';
+                    html += '<h6><i class="fas fa-trophy"></i> Total Matches Found Across All Pages:</h6>';
+                    html += '<div class="row">';
+                    html += '<div class="col-md-2"><p class="mb-1"><strong>' + totalMatches2AllPages + '</strong> total 2-number matches found.</p></div>';
+                    html += '<div class="col-md-2"><p class="mb-1"><strong>' + totalMatches3AllPages + '</strong> total 3-number matches found.</p></div>';
+                    html += '<div class="col-md-2"><p class="mb-1"><strong>' + totalMatches4AllPages + '</strong> total 4-number matches found.</p></div>';
+                    html += '<div class="col-md-2"><p class="mb-1"><strong>' + totalMatches5AllPages + '</strong> total 5-number matches found.</p></div>';
+                    html += '<div class="col-md-2"><p class="mb-1"><strong>' + totalMatches6AllPages + '</strong> total 6-number matches found.</p></div>';
+                    html += '</div>';
+                    html += '</div>';
+                }
+            }
+            
+            html += '</div>';
+            document.getElementById('resultsContent').innerHTML = html;
+        } else {
+            document.getElementById('resultsContent').innerHTML = '<div class="alert alert-danger"><h5><i class="fas fa-exclamation-triangle"></i> Error</h5><p>' + data.error + '</p></div>';
+        }
+    })
+    .catch(error => {
+        console.error('Error:', error);
+        document.getElementById('resultsContent').innerHTML = '<div class="alert alert-danger"><h5><i class="fas fa-exclamation-triangle"></i> Error</h5><p>Failed to continue analysis</p></div>';
+    })
+    .finally(() => {
+        button.disabled = false;
+        button.innerHTML = '<i class="fas fa-chart-line"></i> Analyze Winning Numbers';
+    });
+}
+
+function goToEnd() {
+    const button = document.getElementById('analyzeWinning');
+    button.disabled = true;
+    button.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Processing All Remaining Records...';
+    
+    // Call the new API endpoint that processes all remaining records
+    fetch('/Lottery/AnalyzeWinningNumbersToEnd', {
+        method: 'POST',
+        headers: {
+            'Content-Type': 'application/json',
+        },
+        body: JSON.stringify({
+            selectedNumbers: selectedNumbers,
+            vCount: selectedNumbers.length,
+            k: 6,
+            t: parseInt(document.getElementById('minMatch').value),
+            minMatch: parseInt(document.getElementById('minMatch').value),
+            offset: currentAnalysisOffset,
+            dateFrom: document.getElementById('dateFrom').value || null,
+            dateTo: document.getElementById('dateTo').value || null
+        })
+    })
+    .then(response => response.json())
+    .then(data => {
+        if (data.success) {
+            // Update the offset
+            if (data.details && data.details.nextOffset !== undefined) {
+                currentAnalysisOffset = data.details.nextOffset;
+            }
+            
+            // Accumulate matches from this final batch
+            if (data.details && data.details.individualMatches2 !== undefined) {
+                totalMatches2AllPages += data.details.individualMatches2;
+            }
+            if (data.details && data.details.individualMatches3 !== undefined) {
+                totalMatches3AllPages += data.details.individualMatches3;
+            }
+            if (data.details && data.details.individualMatches4 !== undefined) {
+                totalMatches4AllPages += data.details.individualMatches4;
+            }
+            if (data.details && data.details.individualMatches5 !== undefined) {
+                totalMatches5AllPages += data.details.individualMatches5;
+            }
+            if (data.details && data.details.individualMatches6 !== undefined) {
+                totalMatches6AllPages += data.details.individualMatches6;
+            }
+            
+            let html = '<div class="alert alert-info"><h5><i class="fas fa-chart-line"></i> Analysis Progress</h5>';
+            html += '<p><strong>' + data.message + '</strong></p>';
+            
+            if (data.details) {
+                html += '<div class="row">';
+                html += '<div class="col-md-6">';
+                html += '<h6>Processing Details:</h6>';
+                html += '<ul class="list-unstyled small">';
+                html += '<li><strong>Processed Records:</strong> ' + data.details.processedLottoRecords + ' / ' + data.details.totalLottoRecords + '</li>';
+                html += '<li><strong>Covering Numbers:</strong> ' + data.details.coveringNumbersCount + '</li>';
+                html += '<li><strong>Total Comparisons:</strong> ' + data.details.totalComparisons.toLocaleString() + '</li>';
+                html += '</ul>';
+                html += '</div>';
+                html += '<div class="col-md-6">';
+                html += '<h6>Match Results:</h6>';
+                html += '<ul class="list-unstyled small">';
+                html += '<li><strong>Individual 2-Matches:</strong> ' + data.details.individualMatches2 + '</li>';
+                html += '<li><strong>Individual 3-Matches:</strong> ' + data.details.individualMatches3 + '</li>';
+                html += '<li><strong>Individual 4-Matches:</strong> ' + data.details.individualMatches4 + '</li>';
+                html += '<li><strong>Individual 5-Matches:</strong> ' + data.details.individualMatches5 + '</li>';
+                html += '<li><strong>Individual 6-Matches:</strong> ' + data.details.individualMatches6 + '</li>';
+                html += '</ul>';
+                html += '</div>';
+                html += '</div>';
+                
+                if (data.comparisons && data.comparisons.length > 0) {
+                    html += '<div class="mt-4">';
+                    html += '<h5><i class="fas fa-table"></i> Final Comparison Results (Last 25)</h5>';
+                    html += '<div class="table-responsive">';
+                    html += '<table class="report-table">';
+                    html += '<thead><tr><th>Lotto Sequence</th><th>Draw Date</th><th>Lotto Numbers</th><th>Covering Sequence</th><th>Covering Numbers</th><th>Matches</th><th>2-Match Result</th><th>3-Match Result</th><th>4-Match Result</th><th>5-Match Result</th><th>6-Match Result</th></tr></thead>';
+                    html += '<tbody>';
+                    data.comparisons.forEach(function(comp) {
+                        // Show all rows, style based on match (priority: 6 > 5 > 4 > 3 > 2)
+                        var rowClass = '';
+                        if (comp.isMatch6) {
+                            rowClass = 'table-danger'; // 6 matches - red
+                        } else if (comp.isMatch5) {
+                            rowClass = 'table-primary'; // 5 matches - blue
+                        } else if (comp.isMatch4) {
+                            rowClass = 'table-warning'; // 4 matches - yellow
+                        } else if (comp.isMatch3) {
+                            rowClass = 'table-success'; // 3 matches - green
+                        } else if (comp.isMatch2) {
+                            rowClass = 'table-info'; // 2 matches - light blue
+                        }
+                        html += '<tr class="' + rowClass + '">';
+                        html += '<td>' + comp.lottoSequence + '</td>';
+                        html += '<td>' + comp.lottoDrawDate + '</td>';
+                        html += '<td>' + comp.lottoNumbers + '</td>';
+                        html += '<td>' + comp.coveringSequence + '</td>';
+                        html += '<td>' + comp.coveringNumbers + '</td>';
+                        html += '<td>' + comp.matches + '</td>';
+                        html += '<td><strong>' + comp.message2 + '</strong></td>';
+                        html += '<td><strong>' + comp.message3 + '</strong></td>';
+                        html += '<td><strong>' + comp.message4 + '</strong></td>';
+                        html += '<td><strong>' + comp.message5 + '</strong></td>';
+                        html += '<td><strong>' + comp.message6 + '</strong></td>';
+                        html += '</tr>';
+                    });
+                    html += '</tbody></table>';
+                    html += '</div>';
+                    html += '</div>';
+                }
+                
+                // Always show completion message since this processes all remaining records
+                html += '<div class="alert alert-success mt-3"><strong>Analysis Complete!</strong> All records have been processed.</div>';
+                html += '<div class="alert alert-info mt-2">';
+                html += '<h6><i class="fas fa-trophy"></i> Total Matches Found Across All Pages:</h6>';
+                html += '<div class="row">';
+                html += '<div class="col-md-2"><p class="mb-1"><strong>' + totalMatches2AllPages + '</strong> total 2-number matches found.</p></div>';
+                html += '<div class="col-md-2"><p class="mb-1"><strong>' + totalMatches3AllPages + '</strong> total 3-number matches found.</p></div>';
+                html += '<div class="col-md-2"><p class="mb-1"><strong>' + totalMatches4AllPages + '</strong> total 4-number matches found.</p></div>';
+                html += '<div class="col-md-2"><p class="mb-1"><strong>' + totalMatches5AllPages + '</strong> total 5-number matches found.</p></div>';
+                html += '<div class="col-md-2"><p class="mb-1"><strong>' + totalMatches6AllPages + '</strong> total 6-number matches found.</p></div>';
+                html += '</div>';
+                html += '</div>';
+            }
+            
+            html += '</div>';
+            document.getElementById('resultsContent').innerHTML = html;
+        } else {
+            document.getElementById('resultsContent').innerHTML = '<div class="alert alert-danger"><h5><i class="fas fa-exclamation-triangle"></i> Error</h5><p>' + data.error + '</p></div>';
+        }
+    })
+    .catch(error => {
+        console.error('Error:', error);
+        document.getElementById('resultsContent').innerHTML = '<div class="alert alert-danger"><h5><i class="fas fa-exclamation-triangle"></i> Error</h5><p>Failed to process all remaining records</p></div>';
+    })
+    .finally(() => {
+        button.disabled = false;
+        button.innerHTML = '<i class="fas fa-chart-line"></i> Analyze Winning Numbers';
+    });
+}
+</script>
